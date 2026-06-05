@@ -1,0 +1,24 @@
+[Unit]
+Description=OLA 10mila Java Server
+Documentation=https://github.com/your-org/10mila
+After=network.target mysql.service mariadb.service
+Wants=mysql.service mariadb.service
+
+[Service]
+Type=simple
+User=user
+WorkingDirectory=/opt/OLA_6
+ExecStart=/usr/bin/java -Dfile.encoding=UTF-8 -Xmx2048m -classpath "lib/*" org.soft.ola.Server OLA6/ola.properties true
+
+# Restart on failure, with a short delay
+Restart=on-failure
+RestartSec=10
+StartLimitIntervalSec=0
+
+# stdout/stderr go to journald — view with:  journalctl -u ola10mila -f
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ola10mila
+
+[Install]
+WantedBy=multi-user.target
